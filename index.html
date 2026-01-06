@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Bypass | Official</title>
+    <style>
+        /* --- Modern Design Variables --- */
+        :root {
+            --bg-color: #f9f9fb;
+            --card-bg: #ffffff;
+            --text-main: #23272a;
+            --text-muted: #4f5660;
+            --discord-green: #43b581;
+            --discord-blurple: #5865f2;
+            --shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* --- Layout Container --- */
+        .page-wrapper {
+            display: flex;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px;
+            gap: 40px;
+        }
+
+        /* --- Left Side: Discord Widget --- */
+        .sidebar {
+            flex: 0 0 350px;
+        }
+
+        .widget-card {
+            background: var(--card-bg);
+            padding: 10px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid #eef0f2;
+        }
+
+        /* --- Middle Side: Content & Button --- */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero-card {
+            background: var(--card-bg);
+            padding: 50px;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid #eef0f2;
+            max-width: 650px;
+            transition: transform 0.3s ease;
+        }
+
+        .hero-card:hover {
+            transform: translateY(-5px);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+            color: var(--text-main);
+        }
+
+        .description {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: var(--text-muted);
+            margin-bottom: 35px;
+        }
+
+        /* --- Custom Discord Button Styling --- */
+        #discordInviteBox {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        #discordInvite {
+            background: #2f3136;
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-align: left;
+            width: 100% !important;
+            max-width: 450px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        #discordInvite:hover {
+            background: #36393f;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        #serverImg {
+            width: 55px;
+            height: 55px;
+            border-radius: 16px;
+            background-size: cover;
+            flex-shrink: 0;
+        }
+
+        #discordInfo {
+            flex-grow: 1;
+        }
+
+        #serverName {
+            font-weight: 700;
+            font-size: 18px;
+            display: block;
+        }
+
+        #statusIndicators {
+            font-size: 13px;
+            color: #b9bbbe;
+            display: flex;
+            align-items: center;
+            margin-top: 4px;
+        }
+
+        #onlineInd {
+            width: 10px;
+            height: 10px;
+            background: var(--discord-green);
+            border-radius: 50%;
+            margin-right: 6px;
+        }
+
+        #callToAction {
+            background: var(--discord-green);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        #callToAction:hover {
+            background: #3ca374;
+            transform: scale(1.05);
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 900px) {
+            .page-wrapper { flex-direction: column; align-items: center; }
+            .sidebar { width: 100%; max-width: 350px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-wrapper">
+        <aside class="sidebar">
+            <div class="widget-card">
+                <iframe
+                    src="https://discord.com/widget?id=1457247204472262760&theme=dark"
+                    width="100%"
+                    height="500"
+                    allowtransparency="true"
+                    frameborder="0"
+                    sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts">
+                </iframe>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="hero-card">
+                <h1>Project Bypass</h1>
+                <p class="description">
+                    <strong>Project Bypass</strong> is a project dedicated to finding exploits and bypassing school blockers like <strong>Securly</strong> and <strong>GoGuardian</strong>. 
+                    <br><br>
+                    We are currently seeking talented individuals with bypass knowledge and coding skills. If you have what it takes, join us below and submit an application.
+                </p>
+
+                <div id="discordInviteBox"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <script>
+        var discordInvite = discordInvite || function() {
+            var i = {};
+            return {
+                init: function(e) {
+                    i.inviteCode = e.inviteCode;
+                    i.title = e.title;
+                    i.targetElement = e.targetElement || "#discordInviteBox";
+                },
+                render: function() {
+                    var code = i.inviteCode;
+                    var container = $(i.targetElement);
+
+                    var html = `
+                        <div id="discordInvite">
+                            <div id="serverImg" style="background-color: #36393f;"></div>
+                            <div id="discordInfo">
+                                <span id="serverName">${i.title}</span>
+                                <div id="statusIndicators">
+                                    <i id="onlineInd"></i> <span id="numOnline">Loading...</span>
+                                </div>
+                            </div>
+                            <button id="callToAction">JOIN</button>
+                        </div>
+                    `;
+                    
+                    container.append(html);
+
+                    $.ajax({
+                        url: "https://discordapp.com/api/v6/invite/" + code + "?with_counts=true",
+                        success: function(data) {
+                            $("#serverName").text(data.guild.name);
+                            $("#numOnline").text(data.approximate_presence_count.toLocaleString() + " Online");
+                            if(data.guild.icon) {
+                                var icon = "https://cdn.discordapp.com/icons/"+data.guild.id+"/"+data.guild.icon+".png";
+                                $("#serverImg").css("background-image", "url(" + icon + ")");
+                            }
+                            $("#discordInvite, #callToAction").click(function() {
+                                window.open("https://discord.com/invite/" + code, "_blank");
+                            });
+                        }
+                    });
+                }
+            };
+        }();
+
+        discordInvite.init({
+            inviteCode: "Fza4DgzvXS", 
+            title: "Project Bypass"
+        });
+        discordInvite.render();
+    </script>
+
+</body>
+</html>
